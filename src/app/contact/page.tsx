@@ -1,13 +1,15 @@
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-8">
+    <div
+      className="min-h-screen p-8"
+      style={{ color: "var(--color-text-primary)" }}
+    >
       <div className="max-w-4xl mx-auto">
         <h1 className="text-4xl font-bold mb-8">Contact</h1>
-        <p className="text-gray-300 text-lg">
+        <p className="text-lg" style={{ color: "var(--color-text-secondary)" }}>
           Get in touch to discuss your next project.
         </p>
-        {/* Contact form will be added later */}
       </div>
     </div>
-  )
+  );
 }

@@ -1,66 +1,165 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222.2 84% 4.9%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96%;
-    --accent-foreground: 222.2 84% 4.9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-  }
+/* ═══════════════════════════════════════════════════════════════════
+   Tailwind v4 Theme Tokens
+   
+   Registers custom fonts and design tokens so Tailwind generates
+   the proper utility classes (font-body, font-heading, etc.)
+   ═══════════════════════════════════════════════════════════════════ */
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+@theme {
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Earth Rotation Theme — CSS Variable System
+   
+   Default: Night phase (prevents flash on initial load).
+   ThemeProvider overrides these client-side based on browser time.
+   
+   To modify the theme, edit PHASE_THEMES in src/lib/theme.ts
+   All colors across the entire application derive from these vars.
+   
+   IMPORTANT: These MUST stay outside any @layer so they always
+   have high specificity and are never overridden by resets.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Background Gradient ── */
+  --color-bg-start: rgb(8, 10, 26);
+  --color-bg-end: rgb(14, 18, 40);
+
+  /* ── Surfaces ── */
+  --color-surface: rgba(100, 112, 205, 0.06);
+  --color-surface-hover: rgba(100, 112, 205, 0.11);
+  --color-surface-solid: rgb(100, 112, 205);
+
+  /* ── Accents ── */
+  --color-accent: rgb(142, 152, 248);
+  --color-accent-rgb: 142, 152, 248;
+  --color-accent-soft: rgba(130, 142, 248, 0.15);
+
+  /* ── Typography ── */
+  --color-text-primary: rgb(226, 230, 245);
+  --color-text-secondary: rgb(125, 132, 175);
+
+  /* ── Borders & Effects ── */
+  --color-border: rgba(130, 142, 248, 0.13);
+  --color-glow: rgb(142, 152, 248);
+  --color-glow-rgb: 142, 152, 248;
+  --color-glow-alpha: rgba(142, 152, 248, 0.38);
+  --color-shadow: rgba(4, 6, 18, 0.42);
+
+  /* ── Special ── */
+  --star-opacity: 1;
+  --radius: 0.75rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Global Styles
+   ═══════════════════════════════════════════════════════════════════ */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: linear-gradient(
+    145deg,
+    var(--color-bg-start) 0%,
+    var(--color-bg-end) 50%,
+    var(--color-bg-start) 100%
+  );
+  background-attachment: fixed;
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+}
+
+/* Hide default cursor on desktop (custom cursor replaces it) */
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none !important;
   }
 }
 
-@layer base {
-  body {
-    @apply bg-background text-foreground;
-  }
+/* Selection color */
+::selection {
+  background: rgba(var(--color-accent-rgb), 0.3);
+  color: var(--color-text-primary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--color-accent-rgb), 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--color-accent-rgb), 0.4);
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Smooth transitions for interactive elements */
+a,
+button {
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Form inputs */
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 0.5;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Custom Utilities
+   ═══════════════════════════════════════════════════════════════════ */
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility glass {
+  background: var(--color-surface);
+  backdrop-filter: blur(16px) saturate(1.5);
+  border: 1px solid var(--color-border);
+}
+
+@utility glow {
+  box-shadow:
+    0 0 20px var(--color-glow-alpha),
+    0 0 40px rgba(var(--color-glow-rgb), 0.1);
 }
