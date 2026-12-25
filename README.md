@@ -1,35 +1,77 @@
 # Portfolio
 
-A professional and scalable portfolio website built with modern web technologies.
+A developer portfolio built around one picture: three glass sheets, one for each
+layer of a web app. As the skills scroll by, the matching sheet swings up to face
+the visitor. From the front, the stack makes three Vs, which is also the logo.
 
 ## 🚀 Technologies
 
-- **Next.js 15** - React framework with App Router
-- **TypeScript** - Type-safe JavaScript
-- **Tailwind CSS** - Utility-first CSS framework
-- **Three.js** - 3D graphics and animations
-- **Framer Motion** - Animation library
-- **GSAP** - High-performance animations
+- **Next.js 15** and **React 19**, App Router
+- **TypeScript**
+- **Tailwind CSS 4**
+- The 3D is plain HTML and CSS transforms, with no 3D or animation library
 
 ## 🏗️ Architecture
 
 ```
 src/
-├── app/                    # Next.js App Router pages
-│   ├── layout.tsx         # Root layout
-│   ├── page.tsx           # Homepage
-│   ├── projects/          # Projects page
-│   ├── about/             # About page
-│   └── contact/           # Contact page
-├── components/            # Reusable components
-│   ├── ui/                # UI components (buttons, cards, etc.)
-│   ├── three/             # Three.js 3D components
-│   └── animations/        # Animation components
-├── lib/                   # Utility functions and data
-├── types/                 # TypeScript type definitions
-├── styles/                # Global styles
-└── assets/                # Static assets
+├── app/                    # Pages, page transition (template.tsx), sitemap,
+│                           # share image, icons and the contact form's API
+├── assets/                 # Font and stack picture for the share image
+├── components/
+│   ├── hero/              # Headline and buttons
+│   ├── stack/             # The glass stack and the drawings on its sheets
+│   ├── layout/            # Header, footer, logo and theme button
+│   └── sections/          # Skills, Projects, Experience, About, Contact
+├── lib/
+│   ├── site.ts            # Name, menu and social links
+│   ├── data.ts            # Projects, skills, experience and about text
+│   ├── layers.ts          # The three layers and their colours
+│   ├── theme.ts           # Dark and light theme
+│   ├── pages.ts           # Pages listed in the footer and the sitemap
+│   ├── seo.ts             # Titles, share tags and structured data
+│   └── contact.ts         # Contact form rules
+├── styles/globals.css      # Colours, type, buttons, inputs and motion
+└── types/
 ```
+
+- **Content** lives in `site.ts` and `data.ts`. A section with an empty list is
+  hidden, along with its menu link.
+- **Colours** are the variables at the top of `globals.css`, one set for dark and
+  one for light. Pink always means frontend, yellow backend and blue tools. If you
+  change `--ground`, change it in `theme.ts`, the share image and `icon.svg` too.
+- **Theme:** dark by default. The button in the header switches it, and the
+  browser remembers the choice.
+
+## ✍️ Adding your details
+
+- **LinkedIn, email and name:** `src/lib/site.ts`. An empty value is hidden
+  everywhere, so the site never shows a dead link.
+- **Projects:** add to `projects` in `src/lib/data.ts`. Put pictures in `public/`
+  and set `imageUrl`, for example `/projects/shop.jpg`.
+- **Jobs:** add to `experience` in the same file:
+
+```ts
+{
+  id: "company-name",
+  company: "Company name",
+  position: "Your role",
+  startDate: "2024-01",
+  // endDate: "2025-06", leave out for your current job
+  description: ["One thing you did and what it changed."],
+  technologies: ["React", "Node.js"],
+}
+```
+
+## 🌍 Before you publish
+
+Set these on your host, then deploy again. `.env.example` explains each one.
+
+- `NEXT_PUBLIC_SITE_URL`: the site's public address. Search and share tags need
+  it. On Vercel, the production domain is used if you leave it out.
+- `RESEND_API_KEY` (optional): lets the contact form send messages itself.
+  Without it, the form opens the visitor's own email app with the message filled
+  in.
 
 ## 🛠️ Development
 
@@ -52,24 +94,6 @@ npm run type-check
 # Lint code
 npm run lint
 ```
-
-## ✨ Features
-
-- **Modern Design** - Clean, professional interface
-- **3D Integration** - Interactive Three.js animations
-- **Responsive** - Mobile-first design approach
-- **Performance** - Optimized for speed and SEO
-- **Type Safe** - Full TypeScript implementation
-- **Scalable** - Modular architecture for easy expansion
-
-## 🎯 Future Extensions
-
-The architecture supports:
-- Admin panel integration
-- CMS integration
-- Blog functionality
-- E-commerce features
-- Multi-language support
 
 ## 📄 License
 

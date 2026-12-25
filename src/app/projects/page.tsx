@@ -1,16 +1,23 @@
+import { notFound } from "next/navigation";
+import { Projects } from "@/components/sections/Projects";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { projects } from "@/lib/data";
+import { pageMetadata, projectsJsonLd } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+export const metadata = pageMetadata({
+  title: "Projects",
+  description: `Software projects by ${site.name}, with what each one does, the technologies behind it and links to the code.`,
+  path: "/projects",
+});
+
 export default function ProjectsPage() {
+  if (projects.length === 0) notFound();
+
   return (
-    <div
-      className="min-h-screen p-8"
-      style={{ color: "var(--color-text-primary)" }}
-    >
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-4xl font-bold mb-8">Projects</h1>
-        <p style={{ color: "var(--color-text-secondary)" }}>
-          Featured projects showcasing modern web development skills and
-          technologies.
-        </p>
-      </div>
-    </div>
+    <>
+      <JsonLd data={projectsJsonLd(projects)} />
+      <Projects headingLevel="h1" />
+    </>
   );
 }

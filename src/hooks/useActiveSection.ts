@@ -1,43 +1,32 @@
-"use client";
-
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
-/**
- * Returns the ID of the section currently in the viewport.
- * Used for active navigation indicator.
- */
-export function useActiveSection(sectionIds: string[]) {
-  const [activeSection, setActiveSection] = useState(sectionIds[0] || "");
+/** The section in the middle of the screen, among the given ids. */
+export function useActiveSection(items: { id: string }[]) {
+  const pathname = usePathname();
+  const [active, setActive] = useState<string>();
 
   useEffect(() => {
-    const observers: IntersectionObserver[] = [];
+    setActive(undefined);
+    if (pathname !== "/") return;
 
-    sectionIds.forEach((id) => {
-      const element = document.getElementById(id);
-      if (!element) return;
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveSection(id);
-            }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          setActive((current) => {
+            if (isIntersecting) return target.id;
+            return current === target.id ? undefined : current;
           });
-        },
-        {
-          rootMargin: "-20% 0px -70% 0px",
-          threshold: 0,
-        },
-      );
+        }
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    for (const { id } of items) {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    }
+    return () => observer.disconnect();
+  }, [items, pathname]);
 
-      observer.observe(element);
-      observers.push(observer);
-    });
-
-    return () => {
-      observers.forEach((observer) => observer.disconnect());
-    };
-  }, [sectionIds]);
-
-  return activeSection;
+  return active;
 }

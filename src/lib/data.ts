@@ -2,60 +2,20 @@ import { Project, Skill, Experience } from "@/types";
 
 // ─── Projects ──────────────────────────────────────────────────────
 
+/**
+ * Featured projects are shown large, the rest as a list. Set `imageUrl` to a
+ * picture in /public, about 1600 by 1000. Leave out links you don't have.
+ */
 export const projects: Project[] = [
   {
-    id: "1",
-    title: "E-commerce Platform",
+    id: "portfolio",
+    title: "This portfolio",
     description:
-      "A full-stack e-commerce solution with modern payment integration, real-time inventory management, and an admin dashboard with analytics.",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Stripe",
-      "Tailwind CSS",
-    ],
-    githubUrl: "#",
-    liveUrl: "#",
+      "The glass stack at the top is plain HTML and CSS, not a video or a 3D library. It arrives with the text, stays sharp on any screen and leaves the page light. The code on its middle sheet is the contact form’s own handler.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    githubUrl: "https://github.com/hvignesh-dev/Portfolio",
+    imageUrl: "/projects/portfolio.jpg",
     featured: true,
-  },
-  {
-    id: "2",
-    title: "3D Portfolio Website",
-    description:
-      "Interactive 3D portfolio with an Earth rotation theme engine, immersive animations, and a custom design system that adapts to time of day.",
-    technologies: ["React", "Three.js", "Framer Motion", "Tailwind CSS"],
-    githubUrl: "#",
-    liveUrl: "#",
-    featured: true,
-  },
-  {
-    id: "3",
-    title: "Task Management API",
-    description:
-      "RESTful API with authentication, real-time WebSocket updates, and comprehensive test coverage.",
-    technologies: ["Node.js", "TypeScript", "PostgreSQL", "Redis"],
-    githubUrl: "#",
-    featured: false,
-  },
-  {
-    id: "4",
-    title: "Weather Dashboard",
-    description:
-      "Real-time weather visualization with interactive maps, location search, and historical data charts.",
-    technologies: ["React", "TypeScript", "D3.js", "OpenWeather API"],
-    githubUrl: "#",
-    liveUrl: "#",
-    featured: false,
-  },
-  {
-    id: "5",
-    title: "DevOps Pipeline Tool",
-    description:
-      "Automated CI/CD pipeline manager with Docker integration, deployment tracking, and rollback capabilities.",
-    technologies: ["Node.js", "Docker", "AWS", "GitHub Actions"],
-    githubUrl: "#",
-    featured: false,
   },
 ];
 
@@ -66,68 +26,96 @@ export const skills: Skill[] = [
   { name: "React", category: "frontend", level: 5 },
   { name: "Next.js", category: "frontend", level: 5 },
   { name: "TypeScript", category: "frontend", level: 5 },
-  { name: "Three.js", category: "frontend", level: 4 },
   { name: "Tailwind CSS", category: "frontend", level: 5 },
+  { name: "Flutter", category: "frontend" },
 
   // Backend
+  { name: "C# and .NET", category: "backend" },
   { name: "Node.js", category: "backend", level: 4 },
   { name: "Python", category: "backend", level: 4 },
+  { name: "FastAPI", category: "backend" },
+  { name: "Laravel", category: "backend" },
   { name: "PostgreSQL", category: "backend", level: 4 },
-  { name: "GraphQL", category: "backend", level: 3 },
 
   // Tools & DevOps
   { name: "Git", category: "tools", level: 5 },
   { name: "Docker", category: "tools", level: 4 },
-  { name: "AWS", category: "tools", level: 3 },
-  { name: "Figma", category: "tools", level: 4 },
 ];
 
 // ─── Experience ────────────────────────────────────────────────────
 
+/**
+ * Newest job first. The section and its menu link appear once there is a job.
+ * Dates are "YYYY-MM"; leave out `endDate` for a current job.
+ */
 export const experience: Experience[] = [
   {
-    id: "1",
-    company: "Tech Company",
-    position: "Senior Frontend Developer",
-    startDate: "2022-01",
+    id: "petrocon",
+    company: "Petrocon Engineers & Consultants",
+    position: "Software Developer",
+    startDate: "2025-04",
     description: [
-      "Led development of modern web applications using React and Next.js, serving 50K+ monthly active users.",
-      "Architected a component library and design system used across 3 product teams.",
-      "Implemented 3D visualizations and interactive animations that improved user engagement by 40%.",
-      "Mentored junior developers and established code review practices.",
+      "Develop C# plugins for Civil 3D and Revit that automate modelling, clash resolution and quality control.",
+      "Develop web and desktop software for distributing engineering tools, and a BIM web application with model viewing and automated checks.",
+      "Built features for business and mobile apps, including HR workflows, order handling and bookings.",
     ],
-    technologies: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Three.js",
-      "Tailwind CSS",
-    ],
+    technologies: ["C#", ".NET", "React", "TypeScript", "FastAPI", "PostgreSQL", "Laravel", "Odoo", "Flutter"],
   },
   {
-    id: "2",
-    company: "Startup Inc",
-    position: "Full Stack Developer",
-    startDate: "2020-06",
+    id: "codecraft",
+    company: "CodeCraft Technologies Pvt Ltd",
+    position: "Software Developer Intern",
+    startDate: "2024-02",
+    endDate: "2024-10",
+    description: ["Worked on full-stack web development with React and Next.js."],
+    technologies: ["React", "Next.js"],
+  },
+  {
+    id: "sjec",
+    company: "SJEC College",
+    position: "Frontend Developer Intern",
+    startDate: "2023-11",
+    endDate: "2023-12",
+    description: [
+      "Contributed React frontend work to Campus360, a project covering attendance and exam management.",
+    ],
+    technologies: ["React"],
+  },
+  {
+    id: "blueline",
+    company: "Blueline Computer",
+    position: "Android Developer Intern",
+    startDate: "2021-09",
     endDate: "2021-12",
-    description: [
-      "Built and deployed full-stack features for a SaaS platform from MVP to production.",
-      "Designed and implemented RESTful APIs handling 10K+ daily requests.",
-      "Optimized database queries, reducing average response time by 60%.",
-    ],
-    technologies: ["React", "Node.js", "PostgreSQL", "AWS", "Docker"],
+    description: ["Learned the foundations of Flutter for building Android applications."],
+    technologies: ["Flutter"],
+  },
+];
+
+// ─── About ─────────────────────────────────────────────────────────
+
+/** The first paragraph is set large. */
+export const about: string[] = [
+  "I’m a software developer with a deep appreciation for the intersection of engineering and design. I specialize in building modern web applications that are performant, accessible, and beautiful.",
+  "My approach combines strong technical fundamentals with an eye for detail, from smooth animations and responsive layouts to clean architecture and optimized performance. I believe great software should feel as good as it works.",
+];
+
+export const strengths: { title: string; description: string }[] = [
+  {
+    title: "Clean architecture",
+    description:
+      "Modular, maintainable code with clear separation of concerns.",
   },
   {
-    id: "3",
-    company: "Digital Agency",
-    position: "Frontend Developer",
-    startDate: "2019-03",
-    endDate: "2020-05",
-    description: [
-      "Developed responsive web applications for clients across e-commerce, healthcare, and education.",
-      "Collaborated with design teams to translate Figma mockups into pixel-perfect UIs.",
-      "Introduced modern tooling and build processes that reduced deployment time by 50%.",
-    ],
-    technologies: ["React", "JavaScript", "Tailwind CSS", "Figma"],
+    title: "Design systems",
+    description: "Thoughtful, scalable design tokens and component libraries.",
+  },
+  {
+    title: "Performance",
+    description: "Optimized builds, lazy loading, and efficient rendering.",
+  },
+  {
+    title: "Full stack",
+    description: "End-to-end development from database to deployment.",
   },
 ];

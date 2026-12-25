@@ -1,15 +1,13 @@
+import { Contact } from "@/components/sections/Contact";
+import { pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+export const metadata = pageMetadata({
+  title: "Contact",
+  description: `Get in touch with ${site.name} about a project, a role or a question. Send a message or write an email.`,
+  path: "/contact",
+});
+
 export default function ContactPage() {
-  return (
-    <div
-      className="min-h-screen p-8"
-      style={{ color: "var(--color-text-primary)" }}
-    >
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl font-bold mb-8">Contact</h1>
-        <p className="text-lg" style={{ color: "var(--color-text-secondary)" }}>
-          Get in touch to discuss your next project.
-        </p>
-      </div>
-    </div>
-  );
+  return <Contact headingLevel="h1" />;
 }

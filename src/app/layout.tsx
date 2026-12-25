@@ -1,43 +1,39 @@
-import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Familjen_Grotesk } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { about, experience, projects, skills } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
+import { getSiteUrl, navItems, site } from "@/lib/site";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "@/styles/globals.css";
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import { CustomCursor } from "@/components/ui/CustomCursor";
-import { ThemeSwitcher } from "@/components/ui/ThemeSwitcher";
 
-// ─── Font System ───────────────────────────────────────────────────
-// Body: Inter — clean, highly readable, industry standard
-// Headings: Space Grotesk — geometric, modern, expressive
-
-const inter = Inter({
+const familjen = Familjen_Grotesk({
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-familjen",
   display: "swap",
 });
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-heading",
-  display: "swap",
-});
-
-// ─── Metadata ──────────────────────────────────────────────────────
 
 export const metadata: Metadata = {
-  title: "Portfolio — Creative Developer",
-  description:
-    "Premium personal portfolio with an immersive Earth rotation theme. Built with Next.js, Three.js, and modern web technologies.",
-  keywords:
-    "portfolio, software developer, web development, React, Next.js, TypeScript, Three.js",
-  authors: [{ name: "Developer" }],
+  metadataBase: new URL(getSiteUrl()),
+  ...pageMetadata({ path: "/" }),
+  authors: [{ name: site.name, url: getSiteUrl() }],
+  creator: site.name,
 };
 
-export const viewport = {
+// A section without content isn't rendered, so it gets no menu link either.
+const sections: Record<string, unknown[]> = {
+  about,
+  experience,
+  projects,
+  skills,
+};
+const menu = navItems.filter((item) => sections[item.id]?.length !== 0);
+
+export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
 };
-
-// ─── Root Layout ───────────────────────────────────────────────────
 
 export default function RootLayout({
   children,
@@ -45,17 +41,26 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable}`}
-      suppressHydrationWarning
-    >
-      <body className="font-body antialiased">
-        <ThemeProvider>
-          <CustomCursor />
-          <ThemeSwitcher />
-          <main className="min-h-screen relative">{children}</main>
-        </ThemeProvider>
+    <html lang="en" className={familjen.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className="flex min-h-svh flex-col font-sans">
+        <a
+          href="#main"
+          className="button button-solid absolute left-4 top-3 z-50 -translate-y-24 focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <Header navItems={menu} />
+        <main
+          id="main"
+          tabIndex={-1}
+          className="flex grow flex-col outline-none"
+        >
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

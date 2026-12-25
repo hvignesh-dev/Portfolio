@@ -1,181 +1,94 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ExternalLink, Github, Star } from "lucide-react";
-import { GlassCard } from "@/components/ui/GlassCard";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import Image from "next/image";
 import { projects } from "@/lib/data";
+import type { Project } from "@/types";
+import { Section, type SectionProps } from "./Section";
 
-export function Projects() {
-  const featured = projects.filter((p) => p.featured);
-  const other = projects.filter((p) => !p.featured);
+const isLink = (url?: string): url is string => !!url && url !== "#";
+
+function ProjectLinks({ project }: { project: Project }) {
+  const links = [
+    { label: "Visit site", href: project.liveUrl },
+    { label: "Source code", href: project.githubUrl },
+  ].filter((link) => isLink(link.href));
+  if (links.length === 0) return null;
 
   return (
-    <section id="projects" className="relative py-32 px-6">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeading
-          title="Selected Projects"
-          subtitle="A curated collection of projects that showcase my technical range and design thinking."
-        />
+    <p className="mt-4 flex flex-wrap gap-x-7">
+      {links.map((link) => (
+        <a
+          key={link.label}
+          href={link.href}
+          className="link inline-flex min-h-11 items-center font-semibold"
+        >
+          {link.label}
+          <span className="sr-only">: {project.title}</span>
+        </a>
+      ))}
+    </p>
+  );
+}
 
-        {/* Featured Projects */}
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
-          {featured.map((project, i) => (
-            <motion.div
+export function Projects({ headingLevel }: SectionProps) {
+  if (projects.length === 0) return null;
+  const featured = projects.filter((p) => p.featured);
+  const others = projects.filter((p) => !p.featured);
+  const ProjectHeading = headingLevel === "h1" ? "h2" : "h3";
+
+  return (
+    <Section id="projects" title="Projects" headingLevel={headingLevel}>
+      <ul className="space-y-16 md:space-y-24">
+        {featured.map((project) => (
+          <li
+            key={project.id}
+            className="grid gap-x-12 gap-y-8 lg:grid-cols-12 lg:items-center"
+          >
+            {project.imageUrl && (
+              <Image
+                src={project.imageUrl}
+                alt={`Screenshot of ${project.title}`}
+                width={1600}
+                height={1000}
+                sizes="(min-width: 90rem) 52rem, (min-width: 64rem) 58vw, 90vw"
+                className="border-line h-auto w-full rounded-[0.625rem] border lg:col-span-7"
+              />
+            )}
+            <div className="lg:col-span-5">
+              <ProjectHeading className="text-lead font-semibold">
+                {project.title}
+              </ProjectHeading>
+              <p className="text-muted mt-4 max-w-[52ch]">
+                {project.description}
+              </p>
+              <p className="mt-4 max-w-[52ch]">
+                {project.technologies.join(", ")}
+              </p>
+              <ProjectLinks project={project} />
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      {others.length > 0 && (
+        <ul className="border-line mt-16 border-t md:mt-24">
+          {others.map((project) => (
+            <li
               key={project.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: i * 0.15 }}
-              viewport={{ once: true }}
+              className="border-line grid gap-x-12 gap-y-2 border-b py-7 md:grid-cols-12"
             >
-              <GlassCard className="p-0 h-full group" cursorCard>
-                {/* Project Image Placeholder */}
-                <div
-                  className="h-48 relative overflow-hidden rounded-t-2xl"
-                  style={{
-                    background: `linear-gradient(135deg, var(--color-accent-soft), var(--color-surface))`,
-                  }}
-                >
-                  {/* Featured badge */}
-                  <div
-                    className="absolute top-4 right-4 flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium"
-                    style={{
-                      background: "var(--color-accent)",
-                      color: "rgb(10, 10, 20)",
-                    }}
-                  >
-                    <Star size={12} />
-                    Featured
-                  </div>
-
-                  {/* Floating accent shape */}
-                  <div
-                    className="absolute bottom-4 left-6 w-16 h-16 rounded-xl rotate-12 opacity-40 group-hover:rotate-45 transition-transform duration-700"
-                    style={{ background: "var(--color-accent)" }}
-                  />
-                  <div
-                    className="absolute top-8 left-1/2 w-10 h-10 rounded-full opacity-20 group-hover:scale-150 transition-transform duration-700"
-                    style={{ background: "var(--color-glow)" }}
-                  />
-                </div>
-
-                {/* Content */}
-                <div className="p-6">
-                  <h3
-                    className="text-xl font-bold mb-3"
-                    style={{ color: "var(--color-text-primary)" }}
-                  >
-                    {project.title}
-                  </h3>
-                  <p
-                    className="text-sm leading-relaxed mb-5"
-                    style={{ color: "var(--color-text-secondary)" }}
-                  >
-                    {project.description}
-                  </p>
-
-                  {/* Tech Tags */}
-                  <div className="flex flex-wrap gap-2 mb-5">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-3 py-1 rounded-full text-xs font-medium"
-                        style={{
-                          background: "var(--color-accent-soft)",
-                          color: "var(--color-accent)",
-                        }}
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Links */}
-                  <div className="flex gap-3">
-                    {project.githubUrl && project.githubUrl !== "#" && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all hover:scale-105"
-                        style={{
-                          color: "var(--color-text-secondary)",
-                          background: "var(--color-surface)",
-                          border: "1px solid var(--color-border)",
-                        }}
-                        data-cursor-magnetic
-                      >
-                        <Github size={16} />
-                        Code
-                      </a>
-                    )}
-                    {project.liveUrl && project.liveUrl !== "#" && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all hover:scale-105"
-                        style={{
-                          background: "var(--color-accent)",
-                          color: "rgb(10, 10, 20)",
-                        }}
-                        data-cursor-magnetic
-                      >
-                        <ExternalLink size={16} />
-                        Live
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </GlassCard>
-            </motion.div>
+              <ProjectHeading className="text-2xl font-semibold tracking-tight md:col-span-4">
+                {project.title}
+              </ProjectHeading>
+              <div className="md:col-span-5">
+                <p className="text-muted">{project.description}</p>
+                <ProjectLinks project={project} />
+              </div>
+              <p className="md:col-span-3">
+                {project.technologies.join(", ")}
+              </p>
+            </li>
           ))}
-        </div>
-
-        {/* Other Projects */}
-        {other.length > 0 && (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {other.map((project, i) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                viewport={{ once: true }}
-              >
-                <GlassCard className="p-6 h-full" cursorCard>
-                  <h3
-                    className="text-lg font-semibold mb-2"
-                    style={{ color: "var(--color-text-primary)" }}
-                  >
-                    {project.title}
-                  </h3>
-                  <p
-                    className="text-sm leading-relaxed mb-4"
-                    style={{ color: "var(--color-text-secondary)" }}
-                  >
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 rounded text-xs"
-                        style={{
-                          color: "var(--color-accent)",
-                          background: "var(--color-accent-soft)",
-                        }}
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </GlassCard>
-              </motion.div>
-            ))}
-          </div>
-        )}
-      </div>
-    </section>
+        </ul>
+      )}
+    </Section>
   );
 }
